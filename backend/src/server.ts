@@ -11,8 +11,13 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+const origenesPermitidos = [
+  'http://localhost:3000',
+  process.env.FRONTEND_URL
+].filter((origen): origen is string => Boolean(origen));
+
 app.use(cors({
-  origin: 'http://localhost:3000',
+  origin: origenesPermitidos,
   credentials: true
 }));
 
@@ -33,7 +38,7 @@ const iniciarServidor = async (): Promise<void> => {
     await conectarBaseDatos();
 
     app.listen(PORT, () => {
-      console.log(`Servidor TaskFlow ejecutándose en http://localhost:${PORT}`);
+      console.log(`Servidor TaskFlow ejecutándose en el puerto ${PORT}`);
     });
   } catch (error) {
     console.error('No se pudo iniciar el servidor:', error);
